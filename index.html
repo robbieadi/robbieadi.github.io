@@ -71,8 +71,16 @@
           </span>
           <span class="tag">USB serial</span>
         </a></li>
-        <li><a class="case" href="work/order-sync.html">
+        <li><a class="case" href="work/gametap.html">
           <span class="idx">02</span>
+          <span>
+            <h3>Gametap: a phone that pairs as a gamepad <span class="arrow" aria-hidden="true">→</span></h3>
+            <p>A personal, open-source Kotlin Multiplatform app. An Android or iOS phone becomes a Bluetooth Low Energy gamepad that Windows, Linux and Steam see as an Xbox controller, with no driver on the host.</p>
+          </span>
+          <span class="tag">KMP · BLE</span>
+        </a></li>
+        <li><a class="case" href="work/order-sync.html">
+          <span class="idx">03</span>
           <span>
             <h3>Keeping open orders in sync across tills <span class="arrow" aria-hidden="true">→</span></h3>
             <p>Real-time open-order sync between POS terminals, over Firestore or MQTT on the store's own network, for an app built to work alone and offline. Revision IDs filter out stale updates and echoes, and closed sales can never be overwritten.</p>
@@ -80,7 +88,7 @@
           <span class="tag">Firestore · MQTT</span>
         </a></li>
         <li><a class="case" href="work/migrations.html">
-          <span class="idx">03</span>
+          <span class="idx">04</span>
           <span>
             <h3>Rebuilding a POS while it takes payments <span class="arrow" aria-hidden="true">→</span></h3>
             <p>MVP to MVVM, XML to Jetpack Compose, Realm to Room. Done one piece at a time in an app that never stops processing transactions. Product data finished moving to Room in October 2026; orders are still on Realm.</p>
@@ -88,7 +96,7 @@
           <span class="tag">Compose · Room</span>
         </a></li>
         <li><a class="case" href="work/printers.html">
-          <span class="idx">04</span>
+          <span class="idx">05</span>
           <span>
             <h3>One contract for every receipt printer <span class="arrow" aria-hidden="true">→</span></h3>
             <p>Thermal printers from several vendors over Bluetooth, USB and network behind one interface. Supporting new hardware means implementing it, not adding another branch.</p>
@@ -96,7 +104,7 @@
           <span class="tag">Hardware</span>
         </a></li>
         <li><a class="case" href="work/diagnostic-logging.html">
-          <span class="idx">05</span>
+          <span class="idx">06</span>
           <span>
             <h3>Logs for bugs nobody could reproduce <span class="arrow" aria-hidden="true">→</span></h3>
             <p>An on-device log of data changes, network traffic and user actions in five rotating 5MB files, zipped and uploaded on demand or after a crash. I designed it and led the juniors who built it. Operations later used it to flag suspicious user activity, which is not what it was designed for.</p>
@@ -104,7 +112,7 @@
           <span class="tag">25MB rotating</span>
         </a></li>
         <li><a class="case" href="work/fleet.html">
-          <span class="idx">06</span>
+          <span class="idx">07</span>
           <span>
             <h3>Fleet, a delivery platform from scratch <span class="arrow" aria-hidden="true">→</span></h3>
             <p>I built the dispatch platform and worked on the rider app that talks to it: task lifecycle, rider assignment, distance-based fees, live tracking, and third-party courier integrations.</p>
@@ -112,7 +120,7 @@
           <span class="tag">Backend + Android</span>
         </a></li>
         <li><a class="case" href="work/report-speedup.html">
-          <span class="idx">07</span>
+          <span class="idx">08</span>
           <span>
             <h3>Reports, 190x faster <span class="arrow" aria-hidden="true">→</span></h3>
             <p>Three report generators moved from Python-level loops to database-level operations. 41.91s became 0.22s.</p>
@@ -128,6 +136,14 @@
         <p>Public repositories</p>
       </div>
       <ul class="cases">
+        <li><a class="case" href="https://github.com/robbieadi/gametap">
+          <span class="idx">Repo</span>
+          <span>
+            <h3>Gametap <span class="arrow" aria-hidden="true">↗</span></h3>
+            <p>My own project: a phone as a Bluetooth gamepad, in Kotlin Multiplatform and Compose Multiplatform. GPL-3.0, with unit tests and a README that records what was tested on which device.</p>
+          </span>
+          <span class="tag">Mine</span>
+        </a></li>
         <li><a class="case" href="https://github.com/ui/django-post_office/pull/418">
           <span class="idx">PR</span>
           <span>
@@ -248,11 +264,11 @@
         <p>Kotlin, about seven years</p>
       </div>
       <ul class="stack">
-        <li><b>Language and UI</b>Kotlin, Jetpack Compose, Coroutines, Flow, StateFlow, Navigation, Coil</li>
-        <li><b>Architecture</b>MVVM + Repository, Clean Architecture, multi-module Gradle, Hilt, Dagger 2</li>
+        <li><b>Language and UI</b>Kotlin, Kotlin Multiplatform, Jetpack Compose, Compose Multiplatform, Coroutines, Flow, StateFlow, Navigation, Coil</li>
+        <li><b>Architecture</b>MVVM + Repository, Clean Architecture, multi-module Gradle, Hilt, Dagger 2, Koin</li>
         <li><b>Data and background work</b>Room, Realm, DataStore, Ktor client, Retrofit, OkHttp, MQTT (Paho), Kotlin Serialization, Moshi, WorkManager</li>
         <li><b>Firebase</b>Crashlytics, Analytics, Auth, FCM, Firestore, Storage, Remote Config</li>
-        <li><b>Hardware and device</b>Bluetooth Classic, USB serial, NFC, CameraX, barcode scanning, Google Maps, geofencing, background location</li>
+        <li><b>Hardware and device</b>Bluetooth Classic, Bluetooth Low Energy (GATT server, HID over GATT), USB serial, NFC, CameraX, barcode scanning, Google Maps, geofencing, background location</li>
         <li><b>Testing and quality</b>JUnit, Mockito, MockK, Robolectric, Espresso, LeakCanary, detekt, ktlint, GitHub Actions</li>
         <li><b>AI in the workflow</b>Introduced AI code review in CI (Qodo PR-Agent). AI-assisted implementation under review, and AI on diagnostic logs during triage.</li>
         <li><b>Backend</b>Django, DRF, Django Ninja (OpenAPI), PostgreSQL, Redis, AWS (S3, SES, SNS)</li>

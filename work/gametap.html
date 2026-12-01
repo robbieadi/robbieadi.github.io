@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gametap · Robbie Ardiansyah</title>
+<meta name="description" content="A personal Kotlin Multiplatform app that turns an Android or iOS phone into a Bluetooth Low Energy gamepad that Windows and Linux treat as an Xbox controller.">
+<meta property="og:title" content="Gametap: a phone that pairs as a gamepad">
+<meta property="og:description" content="A personal Kotlin Multiplatform app that turns an Android or iOS phone into a Bluetooth Low Energy gamepad that Windows and Linux treat as an Xbox controller.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131514" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+  <header class="bar">
+    <a class="home" href="../">Robbie Ardiansyah</a>
+    <nav aria-label="Primary">
+      <a class="opt" href="../#work">Work</a>
+      <a class="opt" href="../#apps">Apps</a>
+      <a href="mailto:adirobbie@gmail.com">Email</a>
+      <button class="theme-toggle" type="button" aria-label="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <div class="article-head">
+      <a class="back" href="../#work">← All work</a>
+      <h1>Gametap: a phone that pairs as a gamepad</h1>
+      <p class="lede">A personal project, open source. Gametap turns an Android or iOS phone into a Bluetooth gamepad. The host needs no companion app and no driver: Windows, Linux and Steam see an Xbox Wireless Controller. All the code is on GitHub, so this is the one story on this site you can check line by line.</p>
+      <dl class="facts">
+        <div><dt>Code</dt><dd><a href="https://github.com/robbieadi/gametap">github.com/robbieadi/gametap</a></dd></div>
+        <div><dt>When</dt><dd>November 2026</dd></div>
+        <div><dt>Built with</dt><dd>Kotlin Multiplatform, Compose Multiplatform, Bluetooth Low Energy (HID over GATT)</dd></div>
+        <div><dt>License</dt><dd>GPL-3.0</dd></div>
+      </dl>
+    </div>
+
+    <article class="prose">
+      <h2><span class="k">01</span>One codebase, two radios</h2>
+      <p>The HID descriptor, report encoding, touch and gyro input, layout profiles and the whole UI live in shared Kotlin. Platform code only moves bytes over the radio: an Android GATT server on one side, CoreBluetooth on the other. Profiles are stored in a JSON DataStore, and each stick has its own deadzone, response curve and floating mode, set in an on-screen layout editor.</p>
+      <p>iOS has no public API for acting as a HID device, so the iOS transport builds the HID GATT service by hand with the same layout as Android. On an iPhone, iOS published it, and Linux read it and created a gamepad device.</p>
+
+      <h2><span class="k">02</span>Why it moved to Low Energy</h2>
+      <p>The first version used classic Bluetooth HID. Classic puts an idle link into sniff mode, where the radio only wakes at intervals, and Samsung phones let it sleep for up to 750 ms even while reports were flowing. Presses stalled and occasionally got lost. Apps can't turn sniff off or choose which side runs the radio schedule. Low Energy has no sniff mode: the host polls at a fixed interval and a report goes out at the next poll.</p>
+      <p>I measured it against a Linux PC with injected presses, comparing when the phone received the touch with when the event arrived in evdev:</p>
+      <dl class="rows">
+        <div class="row"><dt>391 – 709 ms</dt><dd>Spread between fastest and slowest press per run, Galaxy A54 over classic Bluetooth with the phone connected to the PC.</dd></div>
+        <div class="row"><dt>12 – 42 ms</dt><dd>Same phone over Low Energy with its Wi-Fi off, 60 presses. On a Redmi Pad SE over Low Energy, 17 – 64 ms over 75 presses.</dd></div>
+      </dl>
+      <p>Android gives a GATT server no way to ask for a short connection interval, so Gametap also opens a GATT client back to the host on the same link and requests high priority from there.</p>
+
+      <h2><span class="k">03</span>Looking like an Xbox controller</h2>
+      <p>Windows only binds its XInput driver to a fixed list of Microsoft device IDs. Gametap reports the Xbox Wireless Controller's IDs, Report Map and report layout, as commercial third-party controllers do. Hosts' Xbox drivers read fields at fixed byte offsets, so unit tests pin the descriptor and the encoder byte for byte.</p>
+      <p>On Windows 11 every control arrives through XInput, DirectInput and Steam, which recognises it without any setup. On Linux, once BlueZ has the Xbox IDs (it doesn't on the first connection after pairing, which falls back to a generic driver that still works), the kernel binds its Microsoft driver, and every button, axis and trigger was checked in evdev one at a time.</p>
+
+      <h2><span class="k">04</span>Bugs that only real hosts show</h2>
+      <ul>
+        <li><strong>Windows doesn't re-enable notifications on reconnect.</strong> The Bluetooth spec allows that for a bonded device, so Windows reconnected but Gametap waited and sent nothing. It now saves the setting for each bonded host and restores it a second after that host connects.</li>
+        <li><strong>Sending during pairing broke Linux.</strong> An HCI capture showed BlueZ starting its GATT client unencrypted when input reports arrived mid-pairing. Its reads were refused and it never created the gamepad. Gametap now sends nothing until pairing is done.</li>
+        <li><strong>A congested link went silent for good.</strong> Android held back send confirmations while the link was congested, and three times the clear never came. Gametap now stops waiting after three confirmations are missing for 100 ms each. In 30 rounds of leaving and reopening the app, 28 got every press through.</li>
+        <li><strong>2.4 GHz Wi-Fi drops the link.</strong> Phones share one radio between Wi-Fi and Bluetooth. On a 2.4 GHz network a tablet left alone for 10 minutes had 6, 9 and 4 link drops. With Wi-Fi off, or on 5 GHz, there were none. An app can't change how the radio is shared, so Gametap tells the user instead.</li>
+      </ul>
+
+      <h2><span class="k">05</span>What isn't done</h2>
+      <p>The README says what is and isn't verified, and I'd rather say it here too. Tilt control is unit-tested but hasn't been tried on a device. On an iPhone it pairs with Linux and macOS, but the buttons haven't been checked one at a time. Windows doesn't reconnect by itself after Gametap's process ends or the phone's Bluetooth restarts.</p>
+
+      <h2><span class="k">06</span>Result</h2>
+      <div class="callout"><p>An Android phone pairs with Windows or Linux as an Xbox controller and works in Steam with no setup, from one Kotlin codebase that also runs on iOS.</p></div>
+    </article>
+
+    <nav class="next" aria-label="More case studies">
+      <a href="bca-edc.html"><small>Previous</small>A payment terminal with no SDK</a>
+      <a class="r" href="order-sync.html"><small>Next</small>Keeping open orders in sync across tills</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p class="cta">Hiring for Android? I'd like to hear about it.</p>
+    <p><a href="mailto:adirobbie@gmail.com">adirobbie@gmail.com</a> · <a href="https://github.com/robbieadi">GitHub</a> · <a href="https://www.linkedin.com/in/robbieadi/">LinkedIn</a> · Jakarta, open to relocation</p>
+  </footer>
+</div>
+<script src="../assets/theme.js"></script>
+</body>
+</html>
