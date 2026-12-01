@@ -65,6 +65,7 @@
         <li><strong>State before UI.</strong> Screens like the order list are getting a view model that exposes <code>StateFlow</code> before their views change at all. That makes the later switch to Compose a rendering change rather than a logic change.</li>
       </ul>
       <p>The result is a codebase where XML and Compose sit side by side, sometimes on the same screen.</p>
+      <p>In 2026 I took the same approach to the <a href="https://play.google.com/store/apps/details?id=burgerking.id.android">Burger King Indonesia</a> app: a Compose theme carrying the brand's colours and typography first, then the ordering home screen rewritten in Compose on dedicated UI models, while the rest of the app stayed on views. Underneath, its cart and order handling moved screen by screen from the app's own Realm models onto a shared ordering library.</p>
 
       <h3>Realm → Room: double write, then switch reads</h3>
       <p>Moving storage is riskier than moving UI, because a mistake loses data instead of drawing a wrong pixel. The pattern is a double write, done one data area at a time:</p>
@@ -81,6 +82,7 @@
         <li><strong>Remove the Realm side</strong> once nothing reads it.</li>
       </ol>
       <p>The current pass started with catalogue data (product groups and variants), which sync can always restore from the server, not with orders, which may exist only on the device.</p>
+      <p>The variant pass finished in October 2026. Once no screen read the Realm variant, writes went Room-only in stages: the link from order items first, then quantity, price and stock edits, then sync and product creation. The last step deleted the Realm <code>Variant</code> model with a Realm schema migration that existing installations run on update.</p>
       <p>Some data turned out not to need a database at all. Purchase orders, vouchers and rewards became in-memory models, which cut database overhead and took them out of the migration entirely.</p>
 
       <h2><span class="k">03</span>Measured along the way</h2>
@@ -92,7 +94,7 @@
 
       <h2><span class="k">04</span>Result</h2>
       <div class="callout"><p>Three migrations shipped one piece at a time in an app that kept processing live transactions throughout.</p></div>
-      <p>It isn't finished. Realm to Room is still in progress: as of September 2026 I'm moving product variant data over, one screen at a time.</p>
+      <p>It isn't finished. Product variants are fully on Room as of October 2026, and orders, which may exist only on the device, are still on Realm.</p>
     </article>
 
     <nav class="next" aria-label="More case studies">

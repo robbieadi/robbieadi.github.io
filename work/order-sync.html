@@ -40,8 +40,8 @@
       <p class="lede">A restaurant often runs several POS terminals at once. An order opened at one has to be visible, and editable, at the others. I built real-time open-order sync over Firestore for an app that was designed to work alone and offline.</p>
       <dl class="facts">
         <div><dt>Product</dt><dd><a href="https://play.google.com/store/apps/details?id=omni.id.android">Omni POS</a></dd></div>
-        <div><dt>When</dt><dd>2023 – 2024</dd></div>
-        <div><dt>Built with</dt><dd>Kotlin, Firestore, Realm</dd></div>
+        <div><dt>When</dt><dd>2023 – 2024, extended 2026</dd></div>
+        <div><dt>Built with</dt><dd>Kotlin, Firestore, MQTT, Realm, Room</dd></div>
       </dl>
     </div>
 
@@ -77,8 +77,18 @@ fun onRemoteChange(number: String, data: Map&lt;String, Any?&gt;) {
         <li><strong>Cleanup.</strong> Stale sync data is cleared out, and a data-status screen shows when each kind of data last updated.</li>
       </ul>
 
-      <h2><span class="k">04</span>Result</h2>
-      <div class="callout"><p>Several tills in one store share open orders in real time, while each one keeps working from its own local data when the connection drops.</p></div>
+      <h2><span class="k">04</span>When the store's internet is the weak link (2026)</h2>
+      <p>Firestore needs the internet, and the tills in a store often share a local network that's more reliable than their uplink. In 2026 I extended the sync so a store can choose how its tills talk to each other.</p>
+      <ul>
+        <li><strong>MQTT on the store network.</strong> I added a channel that publishes each order to an MQTT broker on the local network. Messages are retained, so a till that reconnects picks up the latest version of each order. Updates made while the broker is unreachable are buffered and sent on reconnect, and retained messages expire so old orders don't pile up.</li>
+        <li><strong>One channel at a time.</strong> With MQTT there were three channels, cloud sync and two on the local network, and some installations had more than one switched on. I made the channel a single choice: existing installs are migrated to one channel by a fixed priority, connection details are validated before they can be saved, and only an administrator can change the channel.</li>
+        <li><strong>Same rules, every channel.</strong> Each channel goes through the same revision check, so echo filtering and the protection on closed sales don't depend on the transport.</li>
+        <li><strong>Payments survive concurrent edits.</strong> Two tills can take partial payments on the same open order while offline. Order-level last-writer-wins used to drop one of them on reconnect; now incoming updates keep payments they don't mention, and a cancelled payment stops counting toward the amount paid on every till.</li>
+        <li><strong>A guard that was too strict.</strong> While a local upload is in flight, server fetches are blocked from overwriting the order with stale data. That guard was also blocking legitimate changes from other tills. Since the revision check already handles echoes, real-time updates now bypass it.</li>
+      </ul>
+
+      <h2><span class="k">05</span>Result</h2>
+      <div class="callout"><p>Several tills in one store share open orders in real time, over the cloud or over the store's own network, while each one keeps working from its own local data when the connection drops.</p></div>
     </article>
 
     <nav class="next" aria-label="More case studies">

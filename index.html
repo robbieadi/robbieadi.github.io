@@ -51,7 +51,7 @@
     </div>
 
     <div class="figures" role="list">
-      <div class="figure" role="listitem"><span class="n">4,589</span><span class="l">pull requests across 63 repositories, Nov 2019 – Oct 2026</span></div>
+      <div class="figure" role="listitem"><span class="n">4,769</span><span class="l">pull requests across 64 repositories, Nov 2019 – Dec 2026</span></div>
       <div class="figure" role="listitem"><span class="n">~75%</span><span class="l">faster inventory sync, ~15s → ~4s on 15,000+ records</span></div>
       <div class="figure" role="listitem"><span class="n">&gt;98%</span><span class="l">crash-free rate, sustained</span></div>
       <div class="figure" role="listitem"><span class="n">190x</span><span class="l">faster report generation, 41.91s → 0.22s</span></div>
@@ -75,15 +75,15 @@
           <span class="idx">02</span>
           <span>
             <h3>Keeping open orders in sync across tills <span class="arrow" aria-hidden="true">→</span></h3>
-            <p>Real-time open-order sync between POS terminals over Firestore, for an app built to work alone and offline. Revision IDs filter out stale updates and echoes, and closed sales can never be overwritten.</p>
+            <p>Real-time open-order sync between POS terminals, over Firestore or MQTT on the store's own network, for an app built to work alone and offline. Revision IDs filter out stale updates and echoes, and closed sales can never be overwritten.</p>
           </span>
-          <span class="tag">Firestore</span>
+          <span class="tag">Firestore · MQTT</span>
         </a></li>
         <li><a class="case" href="work/migrations.html">
           <span class="idx">03</span>
           <span>
             <h3>Rebuilding a POS while it takes payments <span class="arrow" aria-hidden="true">→</span></h3>
-            <p>MVP to MVVM, XML to Jetpack Compose, Realm to Room. Done one piece at a time, still in progress, in an app that never stops processing transactions.</p>
+            <p>MVP to MVVM, XML to Jetpack Compose, Realm to Room. Done one piece at a time in an app that never stops processing transactions. Product data finished moving to Room in October 2026; orders are still on Realm.</p>
           </span>
           <span class="tag">Compose · Room</span>
         </a></li>
@@ -250,7 +250,7 @@
       <ul class="stack">
         <li><b>Language and UI</b>Kotlin, Jetpack Compose, Coroutines, Flow, StateFlow, Navigation, Coil</li>
         <li><b>Architecture</b>MVVM + Repository, Clean Architecture, multi-module Gradle, Hilt, Dagger 2</li>
-        <li><b>Data and background work</b>Room, Realm, DataStore, Ktor client, Retrofit, OkHttp, Kotlin Serialization, Moshi, WorkManager</li>
+        <li><b>Data and background work</b>Room, Realm, DataStore, Ktor client, Retrofit, OkHttp, MQTT (Paho), Kotlin Serialization, Moshi, WorkManager</li>
         <li><b>Firebase</b>Crashlytics, Analytics, Auth, FCM, Firestore, Storage, Remote Config</li>
         <li><b>Hardware and device</b>Bluetooth Classic, USB serial, NFC, CameraX, barcode scanning, Google Maps, geofencing, background location</li>
         <li><b>Testing and quality</b>JUnit, Mockito, MockK, Robolectric, Espresso, LeakCanary, detekt, ktlint, GitHub Actions</li>
