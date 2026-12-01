@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gametap · Robbie Ardiansyah</title>
-<meta name="description" content="A personal Kotlin Multiplatform app that turns an Android or iOS phone into a Bluetooth Low Energy gamepad that Windows and Linux treat as an Xbox controller.">
+<meta name="description" content="A personal Kotlin Multiplatform app that turns an Android or iOS phone into a Bluetooth Low Energy gamepad. From Android, Windows and Linux treat it as an Xbox controller.">
 <meta property="og:title" content="Gametap: a phone that pairs as a gamepad">
-<meta property="og:description" content="A personal Kotlin Multiplatform app that turns an Android or iOS phone into a Bluetooth Low Energy gamepad that Windows and Linux treat as an Xbox controller.">
+<meta property="og:description" content="A personal Kotlin Multiplatform app that turns an Android or iOS phone into a Bluetooth Low Energy gamepad. From Android, Windows and Linux treat it as an Xbox controller.">
 <meta property="og:type" content="article">
 <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131514" media="(prefers-color-scheme: dark)">
@@ -37,7 +37,7 @@
     <div class="article-head">
       <a class="back" href="../#work">← All work</a>
       <h1>Gametap: a phone that pairs as a gamepad</h1>
-      <p class="lede">A personal project, open source. Gametap turns an Android or iOS phone into a Bluetooth gamepad. The host needs no companion app and no driver: Windows, Linux and Steam see an Xbox Wireless Controller. All the code is on GitHub, so this is the one story on this site you can check line by line.</p>
+      <p class="lede">A personal project, open source. Gametap turns an Android or iOS phone into a Bluetooth gamepad. The host needs no companion app and no driver. From an Android phone, Windows, Linux and Steam see an Xbox Wireless Controller. All the code is on GitHub, so this is the one story on this site you can check line by line.</p>
       <dl class="facts">
         <div><dt>Code</dt><dd><a href="https://github.com/robbieadi/gametap">github.com/robbieadi/gametap</a></dd></div>
         <div><dt>When</dt><dd>November 2026</dd></div>
@@ -73,7 +73,7 @@
       </ul>
 
       <h2><span class="k">05</span>What isn't done</h2>
-      <p>The README says what is and isn't verified, and I'd rather say it here too. Tilt control is unit-tested but hasn't been tried on a device. On an iPhone it pairs with Linux and macOS, but the buttons haven't been checked one at a time. Windows doesn't reconnect by itself after Gametap's process ends or the phone's Bluetooth restarts.</p>
+      <p>The README says what is and isn't verified, and I'd rather say it here too. Tilt control is unit-tested but hasn't been tried on a device. The Xbox identity works from Android only: hosts never see an iPhone as an Xbox controller, so the iPhone's report also carries the triggers on standard axes that a generic gamepad driver passes on. On an iPhone it pairs with Linux and macOS, but the buttons haven't been checked one at a time. Windows doesn't reconnect by itself after Gametap's process ends or the phone's Bluetooth restarts.</p>
 
       <h2><span class="k">06</span>Result</h2>
       <div class="callout"><p>An Android phone pairs with Windows or Linux as an Xbox controller and works in Steam with no setup, from one Kotlin codebase that also runs on iOS.</p></div>
